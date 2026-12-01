@@ -409,7 +409,21 @@ es:{'Lokální režim':'MODO LOCAL','Bez ONLINE účtu, přihlášení a synchro
 };
 for(const lang of ['en','de','fr','pl','es'])Object.assign(UI_TEXT[lang],RELEASE26_I18N[lang]);
 
+Object.assign(UI_TEXT.en,{'ONLINE revize':'ONLINE revision','ONLINE databáze zatím nemá uloženou revizi':'The ONLINE database has no saved revision yet.'});
+Object.assign(UI_TEXT.de,{'ONLINE revize':'ONLINE-Revision','ONLINE databáze zatím nemá uloženou revizi':'Die ONLINE-Datenbank hat noch keine gespeicherte Revision.'});
+Object.assign(UI_TEXT.fr,{'ONLINE revize':'Révision ONLINE','ONLINE databáze zatím nemá uloženou revizi':'La base ONLINE ne possède pas encore de révision enregistrée.'});
+Object.assign(UI_TEXT.pl,{'ONLINE revize':'Wersja ONLINE','ONLINE databáze zatím nemá uloženou revizi':'Baza ONLINE nie ma jeszcze zapisanej wersji.'});
+Object.assign(UI_TEXT.es,{'ONLINE revize':'Revisión ONLINE','ONLINE databáze zatím nemá uloženou revizi':'La base ONLINE aún no tiene una revisión guardada.'});
+
 function localizedChangeDescription(c){
+ if(c.version==='Web 1.0'){
+  const d={cs:'První zveřejněná webová verze původní Kalkulačky E-liquidů 2.6. ONLINE přihlášení, mobilní rozhraní a synchronizace se stávajícím účtem.',en:'First published web version of the original E-liquid Calculator 2.6. ONLINE sign-in, mobile interface and synchronization with the existing account.',de:'Erste veröffentlichte Webversion des ursprünglichen E-Liquid-Rechners 2.6. ONLINE-Anmeldung, mobile Oberfläche und Synchronisierung mit dem bestehenden Konto.',fr:'Première version web publiée du calculateur E-liquide 2.6 d’origine. Connexion ONLINE, interface mobile et synchronisation avec le compte existant.',pl:'Pierwsza opublikowana wersja internetowa oryginalnego Kalkulatora E-liquidów 2.6. Logowanie ONLINE, interfejs mobilny i synchronizacja z istniejącym kontem.',es:'Primera versión web publicada de la Calculadora de E-líquidos 2.6 original. Inicio de sesión ONLINE, interfaz móvil y sincronización con la cuenta existente.'};
+  return d[ACTIVE_LANGUAGE]||d.cs;
+ }
+ if(c.version==='Web 1.1'){
+  const d={cs:'Mobilní úpravy podle požadavků: proporcionální úvodní obrazovka, portrétní rozložení, opravy kalkulačky a historie, úprava Nastavení a navigace.',en:'Mobile refinements: proportional login screen, portrait layout, calculator and history fixes, and updated Settings and navigation.',de:'Mobile Anpassungen: proportionaler Anmeldebildschirm, Hochformat-Layout, Korrekturen am Rechner und Verlauf sowie angepasste Einstellungen und Navigation.',fr:'Ajustements mobiles : écran de connexion proportionnel, disposition portrait, corrections du calculateur et de l’historique, paramètres et navigation adaptés.',pl:'Ulepszenia mobilne: proporcjonalny ekran logowania, układ pionowy, poprawki kalkulatora i historii oraz zmiany ustawień i nawigacji.',es:'Ajustes móviles: pantalla de inicio de sesión proporcional, diseño vertical, correcciones de calculadora e historial y ajustes de configuración y navegación.'};
+  return d[ACTIVE_LANGUAGE]||d.cs;
+ }
  const en={'2.6':'Integrated the approved startup and settings screens, isolated LOCAL and per-account ONLINE data workspaces, and connected account actions to the existing API.', '2.5.0-dev':'Added flavor ripening times in stock, immutable ripening snapshots on each batch, maturity dates and countdowns, a 14-day archive, a new dashboard panel and a batch-history column. New elements are translated into all six languages.','2.4.9':'Restored the choice between separate or premixed VG/PG bases in stock, introduced a dynamic bottle composition with side legends, improved low-stock warnings, and redesigned the statistics header and left laboratory banner.','2.4.8':'Redesigned statistics charts for consumption, mixture composition, costs and history; moved stock availability into a separate calculator indicator; improved shortage details and confirmation flow; refined the laboratory motif in the left banner.','2.4.7':'Added proportional scaling to all bottle components and the legend, corrected the bottle bottom crop, adjusted the left banner, reorganized Settings and expanded VG/PG transfer targets with category validation.','2.4.6':'Improved stock search, dynamic bottle visualization and recipe flavor details.','2.4.5':'Inactive menu items now use a dark translucent background. Text and icons have higher contrast and a subtle shadow. Added gentle background blur beneath buttons. Hover slightly highlights the background. The active blue button is unchanged. Smoke remains visible between menu items and at the bottom of the banner.','2.4.9':'Restored the choice between separate or premixed VG/PG bases in stock, introduced a dynamic bottle composition with side legends, improved low-stock warnings, and redesigned the statistics header and left laboratory banner.','2.4.8':'Redesigned statistics charts for consumption, mixture composition, costs and history; moved stock availability into a separate calculator indicator; improved shortage details and confirmation flow; refined the laboratory motif in the left banner.','2.4.7':'Added proportional scaling to all bottle components and the legend, corrected the bottle bottom crop, adjusted the left banner, reorganized Settings and expanded VG/PG transfer targets with category validation.'};
  const de={'2.6':'Die freigegebenen Start- und Einstellungsbildschirme integriert, getrennte LOCAL- und kontobezogene ONLINE-Datenbereiche eingerichtet und Kontofunktionen mit der bestehenden API verbunden.', '2.5.0-dev':'Reifezeiten für Aromen im Lager, unveränderliche Reifezeit-Snapshots je Mischung, Reifedatum und Countdown, 14-Tage-Archiv, neues Dashboard-Panel und Spalte im Mischungsverlauf hinzugefügt. Alle neuen Elemente sind in sechs Sprachen übersetzt.','2.4.9':'Auswahl zwischen getrennten und vorgemischten VG/PG-Basen im Lager wiederhergestellt, dynamische Flaschenanzeige mit seitlicher Legende ergänzt, Warnungen bei niedrigem Lagerbestand verbessert sowie Statistik-Kopfzeile und linkes Laborbanner überarbeitet.','2.4.8':'Statistikdiagramme für Verbrauch, Mischungszusammensetzung, Kosten und Verlauf neu gestaltet; Lagerstatus in einen separaten Rechnerindikator verschoben; Details bei Fehlbeständen und Bestätigungsablauf verbessert; Labormotiv im linken Banner verfeinert.','2.4.7':'Proportionale Skalierung aller Flaschenbestandteile und der Legende ergänzt, unteren Flaschenbeschnitt korrigiert, linkes Banner angepasst, Einstellungen neu angeordnet und VG/PG-Transferziele erweitert.','2.4.6':'Lagersuche, dynamische Flaschenanzeige und Aromadetails in Rezepten verbessert.','2.4.5':'Inaktive Menüpunkte haben nun einen dunklen, halbtransparenten Hintergrund. Texte und Symbole bieten höheren Kontrast und einen dezenten Schatten. Leichte Hintergrundunschärfe unter den Schaltflächen. Beim Überfahren wird der Hintergrund leicht hervorgehoben. Die aktive blaue Schaltfläche bleibt unverändert. Rauch bleibt zwischen den Menüpunkten und am unteren Banner sichtbar.'};
  const fr={'2.6':'Intégration des écrans de démarrage et de paramètres approuvés, séparation des espaces de données LOCAL et ONLINE par compte et connexion des actions du compte à l’API existante.', '2.5.0-dev':'Ajout des durées de maturation des arômes dans le stock, d’un instantané immuable par lot, des dates et comptes à rebours de maturation, d’une archive de 14 jours, d’un panneau sur le tableau de bord et d’une colonne dans l’historique. Tous les nouveaux éléments sont traduits dans les six langues.','2.4.9':'Rétablissement du choix entre bases VG/PG séparées ou prémélangées, ajout d’une bouteille dynamique avec légende latérale, amélioration des alertes de stock faible et refonte de l’en-tête des statistiques et de la bannière de laboratoire.','2.4.8':'Refonte des graphiques de statistiques pour la consommation, la composition, les coûts et l’historique ; déplacement de l’état du stock vers un indicateur distinct du calculateur ; amélioration des détails de pénurie et de la confirmation.','2.4.7':'Ajout de l’échelle proportionnelle des composants de la bouteille et de la légende, correction du recadrage inférieur, ajustement de la bannière gauche, réorganisation des paramètres et extension des cibles VG/PG.','2.4.6':'Amélioration de la recherche dans le stock, de la visualisation dynamique de la bouteille et des détails des arômes dans les recettes.','2.4.5':'Les éléments de menu inactifs ont désormais un fond sombre semi-transparent. Le contraste du texte et des icônes est renforcé avec une ombre discrète. Un léger flou est ajouté sous les boutons. Le survol met légèrement le fond en évidence. Le bouton bleu actif reste inchangé. La fumée reste visible entre les éléments du menu et en bas de la bannière.'};
@@ -858,7 +872,7 @@ document.addEventListener('keydown', e => {
 
 /* ============ stav + navigace ============ */
 const S = { page: 'dash', stock: { items: [], sel: null, q: '', cat: '', st: '', page:1 }, calc: null, recipes: { sel: null }, hist: { tab: 'batches', sel: null, period: 'month', anchor: '' }, boot: null };
-const NAV = [['dash', 'home', 'Přehled'], ['calc', 'flask', 'Kalkulačka'], ['recipes', 'book', 'Receptury'], ['stock', 'box', 'Sklad'], ['history', 'history', 'Historie'], ['stats', 'chart', 'Statistiky'], ['settings', 'gear', 'Nastavení']];
+const NAV = [['dash', 'home', 'Přehled'], ['calc', 'flask', 'Kalkulačka'], ['recipes', 'book', 'Receptury'], ['stock', 'box', 'Sklad'], ['history', 'history', 'Historie'], ['stats', 'chart', 'Statistiky'], ['settings', 'gear', 'Nastavení'], ['about', 'info', 'O programu']];
 const PAGES = { dash: pDash, calc: pCalc, stock: pStock, recipes: pRecipes, history: pHistory, stats: pStats, settings: pSettings, about: pAbout };
 function head(ic, title, tip, right = '') {
   return `<div class="page-head"><div class="page-title">${icon(ic)}<h2>${esc(title)}</h2>${tip ? `<span class="info" data-tip="${esc(tip)}">${icon('info')}</span>` : ''}</div><div>${right}</div></div>`;
@@ -1117,7 +1131,7 @@ const movesTable = (ms, sel) => ms.length ? `<table><thead><tr><th>Datum</th><th
 async function pHistory() {
   const h = S.hist;
   $('#view').innerHTML = head('history', 'Historie', 'Namíchané várky a kompletní skladové pohyby včetně ručních oprav. Zobrazeno je posledních 400 záznamů.',
-    `<div class="tabs"><button class="btn ${h.tab === 'batches' ? '' : 'ghost'}" data-t="batches">Várky</button><button class="btn ${h.tab === 'moves' ? '' : 'ghost'}" data-t="moves">Skladové pohyby</button><button class="btn ${h.tab === 'calendar' ? '' : 'ghost'}" data-t="calendar">Kalendář</button></div>`) + '<div id="hbody" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>';
+    `<div class="tabs history-tabs"><button class="btn ${h.tab === 'batches' ? '' : 'ghost'}" data-t="batches">Várky</button><button class="btn ${h.tab === 'moves' ? '' : 'ghost'}" data-t="moves">Skladové pohyby</button><button class="btn ${h.tab === 'calendar' ? '' : 'ghost'}" data-t="calendar">Kalendář</button></div>`) + '<div id="hbody" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>';
   $$('[data-t]').forEach(b => b.onclick = () => { h.tab = b.dataset.t; h.sel = null; pHistory(); });
   const body = $('#hbody');
   if (h.tab === 'batches') {
@@ -1778,14 +1792,6 @@ async function pSettings() {
         </div>
       </section>
 
-      <section class="settings-card settings-updates">
-        <header class="settings-card-head">
-          <span class="settings-card-icon">${icon('cloud')}</span>
-          <div><h3>${tr('Aktualizace aplikace')}</h3><p>${tr('Kontrola a instalace nové verze')}</p></div>
-          <span class="settings-status-pill">${icon('info')}${tr('Kontrola není spuštěna')}</span>
-        </header>
-        <div class="settings-update-row"><div class="settings-current-version"><span>${tr('Aktuální verze')}:</span><b>${esc(version)}</b></div><button class="btn settings-update-button" id="settings-check-updates">${icon('refresh')}${tr('Zkontrolovat aktualizace')}</button></div>
-      </section>
 
       <section class="settings-card settings-backups">
         <header class="settings-card-head">
@@ -1865,7 +1871,6 @@ async function pSettings() {
     }catch(err){feedback.textContent=err.message||tr('Změny nebyly uloženy.');feedback.classList.add('error');}
     finally{btn.disabled=false;}
   };
-  $('#settings-check-updates').onclick=doUpdate;
   $('#settings-backup').onclick=async()=>{try{if(onlineToken())await onlineBackupExport();else await backupDialog();}catch(e){await infoCloseBox(tr('Záloha databáze'),e.message,'error')}};
   $('#settings-restore').onclick=()=>onlineToken()?onlineBackupRestore():backupDialog();
   $('#settings-sync').onclick=async()=>{
@@ -1883,9 +1888,21 @@ async function pSettings() {
 /* ============ O PROGRAMU + zálohy + aktualizace ============ */
 async function pAbout() {
   const a=await api('about_get');
-  $('#view').innerHTML=head('info','O programu','Informace o aplikaci a historii verzí.')+
-    `<div class="card pad about-card"><div class="about-summary"><img class="about-drop" src="img/logo-drop.png" alt=""><div class="about-ident"><b class="about-title">${esc(a.app)}</b><div class="about-version"><span data-i18n-key="Verze">${tr('Verze')}</span> ${esc(a.version)}</div><p class="about-note">${tr('Kalkulačka pro přesné plánování, míchání a evidenci e-liquidů.')}</p></div><p class="credits about-credits">${tr('Výrobce')}: DJTrabik<br>${tr('Programátor')}: ChatGPT<br>${tr('Technický návrh a vývoj softwaru.')}</p></div><div class="about-meta"><div><small>${tr('Databáze')}</small><b>${esc(a.db)}</b></div></div></div>
-    <h3 class="section-title">${tr('Historie verzí')}</h3><div class="tablewrap changelog-wrap"><table><thead><tr><th>${tr('Verze')}</th><th>${tr('Datum')}</th><th>${tr('Popis')}</th></tr></thead><tbody>${a.changes.map(c=>`<tr><td><b>${esc(c.version)}</b></td><td>${dt(c.date,true)}</td><td>${esc(localizedChangeDescription(c))}</td></tr>`).join('')}</tbody></table></div>`;
+  let revisionCard='';
+  // The backend exposes the authenticated revision endpoint. If it cannot be
+  // read, omit the database card rather than showing a misleading static value.
+  try {
+    const revision=await onlineCall('/sync/revision');
+    const label=revision?.exists ? `${tr('ONLINE revize')} ${Number(revision.revision)||0}` : tr('ONLINE databáze zatím nemá uloženou revizi');
+    revisionCard=`<div class="about-meta"><div><small>${tr('Databáze')}</small><b id="about-db-revision">${esc(label)}</b></div></div>`;
+  } catch (_) { revisionCard=''; }
+  const changes=[
+    {version:'Web 1.0',date:'2026-12-01',description:''},
+    {version:'Web 1.1',date:'2026-12-01',description:''}
+  ];
+  $('#view').innerHTML=head('info','O programu','Informace o webové aplikaci a historii verzí.')+
+    `<div class="card pad about-card"><div class="about-summary"><img class="about-drop" src="img/logo-drop.png" alt=""><div class="about-ident"><b class="about-title">${esc(a.app)}</b><div class="about-version"><span data-i18n-key="Verze">${tr('Verze')}</span> Web 1.1</div><p class="about-note">${tr('Kalkulačka pro přesné plánování, míchání a evidenci e-liquidů.')}</p></div><p class="credits about-credits">${tr('Výrobce')}: DJTrabik<br>${tr('Programátor')}: ChatGPT<br>${tr('Technický návrh a vývoj softwaru.')}</p></div>${revisionCard}</div>
+    <h3 class="section-title">${tr('Historie verzí')}</h3><div class="tablewrap changelog-wrap"><table><thead><tr><th>${tr('Verze')}</th><th>${tr('Datum')}</th><th>${tr('Popis')}</th></tr></thead><tbody>${changes.map(c=>`<tr><td><b>${esc(c.version)}</b></td><td>${dt(c.date)}</td><td>${esc(localizedChangeDescription(c))}</td></tr>`).join('')}</tbody></table></div>`;
   translateTree($('#view'));
 }
 
@@ -1990,8 +2007,6 @@ function renderLoginGate(message='') {
       <button class="primary-button" id="gate-login" type="submit">${icon('cloud-plus','button-icon')}<span>${esc(t.login)}</span></button>
       <button class="register-button" id="gate-register" type="button">${icon('user','button-icon')}<span>${esc(t.register)}</span></button>
     </form>
-    <div class="or-divider"><b>${esc(t.or)}</b></div>
-    <button class="local-button" id="gate-local" type="button">${icon('server','button-icon')}<span><strong>${esc(t.local)}</strong><small>${esc(t.localDesc)}</small></span></button>
     <footer class="features"><div>${icon('flask')}<span>${esc(t.calculations)}</span></div><div>${icon('box')}<span>${esc(t.stock)}</span></div><div>${icon('chart')}<span>${esc(t.stats)}</span></div></footer>
     </div>
   </section></main>`;
@@ -2002,7 +2017,6 @@ function renderLoginGate(message='') {
   $('#gate-eye').onclick=()=>{const input=$('#gate-password');const show=input.type==='password';input.type=show?'text':'password';$('#gate-eye').innerHTML=show?icon('eye-off'):icon('eye');};
   $('#gate-forgot').onclick=()=>onlineAccountAction('forgot');
   $('#gate-register').onclick=()=>onlineAccountAction('register');
-  $('#gate-local').onclick=async()=>{try{await api('switch_data_context','local');APP_DATA_MODE='local';const savedLocalLanguage=localStorage.getItem('eliquid-local-language');const ll=savedLocalLanguage||ACTIVE_LANGUAGE||'cs';ACTIVE_LANGUAGE=GATE_TEXT[ll]?ll:'cs';if(!savedLocalLanguage)localStorage.setItem('eliquid-local-language',ACTIVE_LANGUAGE);localStorage.setItem(LANGUAGE_KEY,ACTIVE_LANGUAGE);localStorage.setItem('eliquid-currency',localStorage.getItem('eliquid-local-currency')||'CZK');localStorage.setItem('eliquid-currency-rate',localStorage.getItem('eliquid-local-currency-rate')||'1');document.documentElement.lang=ACTIVE_LANGUAGE;await enterWorkspace();}catch(e){showGateError(tr(e.message||'Nepodařilo se spustit lokální režim.'));}};
   $('#gate-form').onsubmit=e=>{e.preventDefault();loginFromGate();};
   $('#gate-email').focus();
   if(message)showGateError(message);

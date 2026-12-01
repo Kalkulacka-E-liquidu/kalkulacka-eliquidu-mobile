@@ -25,7 +25,6 @@
     <button class="top-search" id="global-search" title="Hledat napříč programem"><span class="ico" data-i="search"></span><b>Hledat</b><kbd>Ctrl K</kbd></button>
     <div class="top-right">
       <div class="top-connectivity" aria-label="Stav připojení"><div class="status-indicator-card" title="Automatická synchronizace"><span class="ico" data-i="refresh"></span><small data-i18n="Synchronizace">Synchronizace</small><b id="top-sync-status" class="offline">NEAKTIVNÍ</b></div><div class="status-indicator-card" title="Přihlášení k účtu"><span class="ico" data-i="user"></span><small data-i18n="Účet">Účet</small><b id="top-account-status" class="offline">ODPOJENO</b></div></div>
-      <button class="tcard tbtn" data-go="about"><span class="ico" data-i="gear"></span><b>O programu</b></button>
     </div>
   </header>
   <div class="body">
@@ -36,6 +35,9 @@
 <div id="modal-root"></div><div id="loading-indicator" aria-live="polite"><span></span> Pracuji s databází…</div>
 <script src="mobile-bridge.js"></script>
 <script src="app.js"></script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+<script>
+(()=>{const lockPortrait=()=>{try{const p=screen.orientation?.lock?.('portrait');if(p&&typeof p.catch==='function')p.catch(()=>{});}catch(_){}};if(matchMedia('(display-mode:standalone)').matches)lockPortrait();window.addEventListener('pointerdown',lockPortrait,{once:true,passive:true});})();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+</script>
 </body>
 </html>
