@@ -2089,3 +2089,38 @@ input[type="password"]::-webkit-credentials-auto-fill-button { display:none !imp
   #login-gate .stage{height:100dvh!important;min-height:0!important;}
   #login-gate .app-window{width:min(calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px)*0.7777778),calc(100vw - 16px))!important;}
 }
+
+
+/* MOBILE WEB 1.3 – poslední tři opravy přihlášení a měřítka po vstupu.
+   Vstupní prvky vyplní skutečnou grafickou plochu; jejich vnitřní textová oblast
+   již není zkracována flex výpočtem ani ikonou oka. */
+#login-gate .login-form .field{position:absolute!important;display:block!important;}
+#login-gate .login-form .field input{
+  position:absolute!important;top:0!important;left:13%!important;right:2%!important;
+  width:auto!important;height:100%!important;min-width:0!important;
+  margin:0!important;padding:0!important;box-sizing:border-box!important;
+  text-align:left!important;
+}
+#login-gate .login-form .password-field input{right:15%!important;}
+#login-gate .login-form .eye-button{z-index:2!important;}
+
+/* .remember měl vlastní clamp font-size, který přebíjel škálování cqw rodiče.
+   Nyní se checkbox, popisek i odkaz mění podle skutečné šířky grafické plochy. */
+#login-gate .form-options{font-size:1.9cqw!important;min-width:0!important;}
+#login-gate .remember{font-size:inherit!important;gap:1.3cqw!important;min-width:0!important;}
+#login-gate .remember span{font-size:inherit!important;line-height:1.1!important;}
+#login-gate .remember input{flex:0 0 3cqw!important;width:3cqw!important;height:3cqw!important;min-width:3cqw!important;min-height:3cqw!important;}
+#login-gate .text-link{font-size:inherit!important;line-height:1.1!important;}
+
+/* iOS Safari automaticky přibližuje stránku při fokusu do inputu s písmem <16 px.
+   Zachováme původní vizuální velikost textu, ale vstupní font má bezpečné 16 px. */
+@media (max-width:760px), (orientation:landscape) and (pointer:coarse) and (max-height:600px){
+  #login-gate .login-form .field input{
+    font-size:16px!important;line-height:normal!important;
+    left:13%!important;right:auto!important;width:137%!important;
+    height:161.3%!important;top:-30.65%!important;
+    transform:scale(.62)!important;transform-origin:left center!important;
+    -webkit-text-size-adjust:100%!important;
+  }
+  #login-gate .login-form .password-field input{width:116%!important;right:auto!important;}
+}

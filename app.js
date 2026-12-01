@@ -2024,7 +2024,9 @@ function renderLoginGate(message='') {
   $('#gate-forgot').onclick=()=>onlineAccountAction('forgot');
   $('#gate-register').onclick=()=>onlineAccountAction('register');
   $('#gate-form').onsubmit=e=>{e.preventDefault();loginFromGate();};
-  $('#gate-email').focus();
+  /* Na mobilu input automaticky nezaostřujeme: Safari by při focusu mohl
+     přiblížit viewport. Ruční zadávání zůstává plně funkční. */
+  if(!matchMedia('(max-width:760px), (pointer:coarse)').matches) $('#gate-email').focus();
   if(message)showGateError(message);
 }
 
@@ -2120,7 +2122,10 @@ async function enterWorkspace(){
   await refreshTop();applyTheme(S.boot.theme);
   try{const draft=localStorage.getItem('eliquid-calc-draft');if(draft&&APP_DATA_MODE==='local')S.calc={...CALC0,...JSON.parse(draft)};else S.calc={...CALC0};}catch(e){}
   await go('dash');
-  loginGateActive=false;$('#login-gate')?.classList.remove('active');$('#app')?.classList.remove('gate-hidden');
+  loginGateActive=false;document.activeElement?.blur?.();$('#login-gate')?.classList.remove('active');$('#app')?.classList.remove('gate-hidden');
+  /* Vrať pracovní plochu na začátek; na mobilech tím předejdeme zachování
+     případného posunu po přihlašovacím formuláři. */
+  window.scrollTo(0,0);
   try{await api('window_toggle_maximize');}catch(e){}
   refreshOnlineConnectionStatus();
   if(onlineToken()){onlineAutoSyncReconcile().catch(e=>syncStatus('Automatická synchronizace selhala: '+e.message,'offline'));startSyncSocket();startAutoSyncPolling();}
