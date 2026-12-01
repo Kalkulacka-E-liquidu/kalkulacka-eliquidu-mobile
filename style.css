@@ -2124,3 +2124,24 @@ input[type="password"]::-webkit-credentials-auto-fill-button { display:none !imp
   }
   #login-gate .login-form .password-field input{width:116%!important;right:auto!important;}
 }
+
+/* MOBILE WEB 1.4 – mobilní informační bubliny a zarovnání nadpisu Statistiky */
+@media (max-width:760px){
+  .info::after{
+    left:50%;
+    right:auto;
+    top:calc(100% + 10px);
+    width:calc(100vw - 32px);
+    min-width:0;
+    max-width:420px;
+    box-sizing:border-box;
+    transform:translateX(-50%);
+    white-space:normal;
+    overflow-wrap:anywhere;
+    word-break:normal;
+    line-height:1.5;
+    padding:12px 14px;
+  }
+  .info:hover::after,.info:active::after{opacity:1}
+  .page-head:has(.stats-toolbar){align-items:flex-start}
+}
