@@ -2010,3 +2010,82 @@ input[type="password"]::-webkit-credentials-auto-fill-button { display:none !imp
   #login-gate .stage{height:100dvh!important;min-height:0!important}
   #login-gate .app-window{width:min(calc((100dvh - 16px)*0.7777778),calc(100vw - 16px))!important}
 }
+
+/* MOBILE WEB 1.2 – společné měřítko přihlášení a přirozené posouvání celé stránky.
+   Pravidla jsou omezena na mobilní web; desktopové rozhraní zůstává beze změny. */
+#login-gate .app-window{container-type:size;--gate-scale:1;}
+#login-gate .window-title{font-size:2.0cqw!important;gap:1.3cqw!important;}
+#login-gate .window-controls{gap:1.7cqw!important;}
+#login-gate .window-controls button{width:2.9cqw!important;height:3.3cqw!important;font-size:2.6cqw!important;}
+#login-gate #gate-maximize{font-size:2.2cqw!important;}
+#login-gate .language-button{width:min(156px,34cqw)!important;min-height:min(38px,9.5cqw)!important;height:auto!important;padding:0 1.6cqw!important;gap:1cqw!important;font-size:min(16px,3.35cqw)!important;border-radius:2cqw!important;}
+#login-gate .language-button .flag{font-size:min(23px,4.2cqw)!important;}
+#login-gate .language-button svg{width:min(17px,3.0cqw)!important;height:min(17px,3.0cqw)!important;}
+#login-gate .language-menu{width:min(180px,43cqw)!important;padding:0.7cqw!important;border-radius:1.6cqw!important;}
+#login-gate .language-menu button{gap:1.2cqw!important;padding:1.2cqw 1.4cqw!important;font-size:min(14px,2.8cqw)!important;}
+#login-gate .language-menu .flag{font-size:min(20px,3.8cqw)!important;}
+#login-gate .version-text{font-size:3.55cqw!important;}
+#login-gate .login-heading{gap:min(18px,2.4cqw)!important;font-size:3.25cqw!important;line-height:1.12!important;}
+#login-gate .login-heading .cloud-plus-heading{flex-basis:min(46px,6cqw)!important;width:min(46px,6cqw)!important;height:min(39px,5.1cqw)!important;}
+#login-gate .field{gap:1.2cqw!important;padding:0 1.2cqw!important;border-radius:1.5cqw!important;}
+#login-gate .login-form .field input{margin-left:6.4cqw!important;padding:0 5cqw 0 0!important;height:100%!important;min-height:0!important;font-size:2.4cqw!important;line-height:normal!important;text-align:left!important;vertical-align:middle!important;}
+#login-gate .field input::placeholder{font-size:inherit!important;line-height:normal!important;}
+#login-gate .eye-button{right:1.2cqw!important;width:5cqw!important;padding:0!important;}
+#login-gate .eye-button svg{width:3.0cqw!important;height:3.0cqw!important;}
+#login-gate .form-options{height:3.2cqw!important;min-height:0!important;font-size:1.9cqw!important;gap:1cqw!important;}
+#login-gate .remember{gap:1.3cqw!important;min-width:0!important;flex:1 1 auto!important;}
+#login-gate .remember input{width:3cqw!important;height:3cqw!important;min-width:3cqw!important;border-radius:.7cqw!important;}
+#login-gate .remember input:checked:after{font-size:2.3cqw!important;}
+#login-gate .text-link{flex:0 0 auto!important;font-size:1.9cqw!important;line-height:1.1!important;padding:.5cqw 0!important;}
+#login-gate .primary-button,#login-gate .register-button{font-size:2.5cqw!important;line-height:1.1!important;border-radius:1.6cqw!important;}
+#login-gate .primary-button .button-icon,#login-gate .register-button .button-icon{width:4cqw!important;height:4cqw!important;}
+#login-gate .primary-button .button-icon svg,#login-gate .register-button .button-icon svg{width:100%!important;height:100%!important;}
+#login-gate .features>div{font-size:1.55cqw!important;line-height:1.15!important;}
+#login-gate .features>div>span{font-size:inherit!important;}
+
+@media (max-width:760px), (orientation:landscape) and (pointer:coarse) and (max-height:600px){
+  html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;}
+  body{padding-top:0!important;padding-bottom:0!important;background-attachment:scroll!important;}
+  #app{width:100%!important;height:auto!important;min-height:100svh!important;min-height:100dvh!important;max-width:none!important;margin:0 auto!important;overflow:visible!important;display:flex!important;flex-direction:column!important;}
+  #app>.topbar{position:relative!important;top:auto!important;z-index:20!important;flex:0 0 auto!important;padding-top:calc(12px + env(safe-area-inset-top))!important;}
+  #app>.body{display:flex!important;flex:1 0 auto!important;flex-direction:column!important;min-height:0!important;overflow:visible!important;}
+  #app .body>.side{position:sticky!important;top:0!important;z-index:100!important;flex:0 0 auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain!important;scrollbar-width:none!important;background-color:#061225!important;background-image:linear-gradient(180deg,rgba(4,13,27,.56),rgba(4,13,27,.28)),url('img/smoke-bg.jpg')!important;background-repeat:no-repeat!important;background-size:cover!important;background-position:center 52%!important;backdrop-filter:blur(4px)!important;}
+  #app .body>.side::-webkit-scrollbar{display:none!important;}
+  #app .body>.side>.side-art{display:none!important;}
+  #app .body>#view{position:relative!important;order:1!important;display:block!important;flex:1 0 auto!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;overflow-x:clip!important;overflow-y:visible!important;overscroll-behavior: auto!important;-webkit-overflow-scrolling:auto!important;padding:14px 11px calc(24px + env(safe-area-inset-bottom))!important;}
+  #view>*{min-width:0!important;max-width:100%!important;}
+  #view .dash-page,#view .dash-kpis,#view .dash-feature-row,#view .dash-charts-row{min-width:0!important;max-width:100%!important;}
+  #view .dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+  #view .dash-kpi{min-width:0!important;}
+  #view .dash-kpi-copy{min-width:0!important;}
+  #view .dash-kpi-copy small,#view .dash-kpi-copy b,#view .dash-kpi-copy span{max-width:100%!important;}
+  #view .dash-feature-row,#view .dash-charts-row{grid-template-columns:minmax(0,1fr)!important;}
+  #view .dash-chart-card:last-child{grid-column:auto!important;}
+  .top-search kbd{display:none!important;}
+  .side .nav-item{flex:0 0 auto!important;min-width:max-content!important;}
+  .side .nav-item:last-of-type{margin-right:8px!important;}
+  .side .nav-item span{white-space:nowrap!important;}
+  .changelog-wrap{width:100%!important;max-width:100%!important;overflow-x:hidden!important;overflow-y:visible!important;}
+  .changelog-wrap table{width:100%!important;min-width:0!important;table-layout:fixed!important;}
+  .changelog-wrap th,.changelog-wrap td{padding:9px 7px!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;vertical-align:top!important;font-size:11px!important;line-height:1.4!important;}
+  .changelog-wrap th:nth-child(1),.changelog-wrap td:nth-child(1){width:18%!important;}
+  .changelog-wrap th:nth-child(2),.changelog-wrap td:nth-child(2){width:28%!important;}
+  .changelog-wrap th:nth-child(3),.changelog-wrap td:nth-child(3){width:54%!important;}
+  .changelog-wrap time{display:block;white-space:normal!important;}
+  #login-gate{position:fixed!important;inset:0!important;display:none!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;padding:0!important;}
+  #login-gate.active{display:flex!important;}
+  #login-gate .stage{width:100%!important;height:100svh!important;height:100dvh!important;min-height:0!important;display:grid!important;place-items:center!important;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))!important;box-sizing:border-box!important;overflow:hidden!important;}
+  #login-gate .app-window{width:min(calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px)*0.7777778),calc(100vw - 16px))!important;height:auto!important;aspect-ratio:763/981!important;max-height:none!important;border-radius:16px!important;}
+  #login-gate .artwork{width:100%!important;height:100%!important;object-fit:fill!important;}
+  #login-gate .or-divider,#login-gate .local-button{display:none!important;}
+}
+
+/* iOS Safari nemá webové API pro skutečný zámek orientace. Při otočení telefonu
+   ponecháme úzké portrétní rozložení a umožníme svislé posouvání obsahu. */
+@media (orientation:landscape) and (pointer:coarse) and (max-height:600px){
+  #app{width:min(100vw,430px)!important;max-width:430px!important;margin-inline:auto!important;}
+  #app>.topbar{padding-top:max(8px,env(safe-area-inset-top))!important;}
+  #app .body>.side{max-width:100%!important;}
+  #login-gate .stage{height:100dvh!important;min-height:0!important;}
+  #login-gate .app-window{width:min(calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px)*0.7777778),calc(100vw - 16px))!important;}
+}

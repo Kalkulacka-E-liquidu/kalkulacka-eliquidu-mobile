@@ -409,13 +409,17 @@ es:{'Lokální režim':'MODO LOCAL','Bez ONLINE účtu, přihlášení a synchro
 };
 for(const lang of ['en','de','fr','pl','es'])Object.assign(UI_TEXT[lang],RELEASE26_I18N[lang]);
 
-Object.assign(UI_TEXT.en,{'ONLINE revize':'ONLINE revision','ONLINE databáze zatím nemá uloženou revizi':'The ONLINE database has no saved revision yet.'});
-Object.assign(UI_TEXT.de,{'ONLINE revize':'ONLINE-Revision','ONLINE databáze zatím nemá uloženou revizi':'Die ONLINE-Datenbank hat noch keine gespeicherte Revision.'});
-Object.assign(UI_TEXT.fr,{'ONLINE revize':'Révision ONLINE','ONLINE databáze zatím nemá uloženou revizi':'La base ONLINE ne possède pas encore de révision enregistrée.'});
-Object.assign(UI_TEXT.pl,{'ONLINE revize':'Wersja ONLINE','ONLINE databáze zatím nemá uloženou revizi':'Baza ONLINE nie ma jeszcze zapisanej wersji.'});
-Object.assign(UI_TEXT.es,{'ONLINE revize':'Revisión ONLINE','ONLINE databáze zatím nemá uloženou revizi':'La base ONLINE aún no tiene una revisión guardada.'});
+Object.assign(UI_TEXT.en,{'Datum a čas':'Date and time','ONLINE revize':'ONLINE revision','ONLINE databáze zatím nemá uloženou revizi':'The ONLINE database has no saved revision yet.'});
+Object.assign(UI_TEXT.de,{'Datum a čas':'Datum und Uhrzeit','ONLINE revize':'ONLINE-Revision','ONLINE databáze zatím nemá uloženou revizi':'Die ONLINE-Datenbank hat noch keine gespeicherte Revision.'});
+Object.assign(UI_TEXT.fr,{'Datum a čas':'Date et heure','ONLINE revize':'Révision ONLINE','ONLINE databáze zatím nemá uloženou revizi':'La base ONLINE ne possède pas encore de révision enregistrée.'});
+Object.assign(UI_TEXT.pl,{'Datum a čas':'Data i godzina','ONLINE revize':'Wersja ONLINE','ONLINE databáze zatím nemá uloženou revizi':'Baza ONLINE nie ma jeszcze zapisanej wersji.'});
+Object.assign(UI_TEXT.es,{'Datum a čas':'Fecha y hora','ONLINE revize':'Revisión ONLINE','ONLINE databáze zatím nemá uloženou revizi':'La base ONLINE aún no tiene una revisión guardada.'});
 
 function localizedChangeDescription(c){
+ if(c.version==='Web 1.2'){
+  const d={cs:'Oprava společného měřítka přihlášení a mobilních sekcí, bezpečné okraje displeje, posouvání celé stránky s přichycenou navigací, nová ikona a kouřové pozadí mobilního menu.',en:'Unified scaling for sign-in and mobile sections, safe display insets, page scrolling with sticky navigation, new app icon and smoke background for the mobile menu.',de:'Einheitliche Skalierung für Anmeldung und mobile Bereiche, sichere Displayränder, Seitenscrollen mit fixierter Navigation, neues App-Symbol und Rauchhintergrund für das mobile Menü.',fr:'Mise à l’échelle unifiée de la connexion et des sections mobiles, zones de sécurité de l’écran, défilement de la page avec navigation fixe, nouvelle icône et fond fumé du menu mobile.',pl:'Ujednolicone skalowanie logowania i sekcji mobilnych, bezpieczne obszary ekranu, przewijanie strony ze stałą nawigacją, nowa ikona i dymne tło menu mobilnego.',es:'Escalado unificado del inicio de sesión y las secciones móviles, zonas seguras de pantalla, desplazamiento de página con navegación fija, nuevo icono y fondo de humo del menú móvil.'};
+  return d[ACTIVE_LANGUAGE]||d.cs;
+ }
  if(c.version==='Web 1.0'){
   const d={cs:'První zveřejněná webová verze původní Kalkulačky E-liquidů 2.6. ONLINE přihlášení, mobilní rozhraní a synchronizace se stávajícím účtem.',en:'First published web version of the original E-liquid Calculator 2.6. ONLINE sign-in, mobile interface and synchronization with the existing account.',de:'Erste veröffentlichte Webversion des ursprünglichen E-Liquid-Rechners 2.6. ONLINE-Anmeldung, mobile Oberfläche und Synchronisierung mit dem bestehenden Konto.',fr:'Première version web publiée du calculateur E-liquide 2.6 d’origine. Connexion ONLINE, interface mobile et synchronisation avec le compte existant.',pl:'Pierwsza opublikowana wersja internetowa oryginalnego Kalkulatora E-liquidów 2.6. Logowanie ONLINE, interfejs mobilny i synchronizacja z istniejącym kontem.',es:'Primera versión web publicada de la Calculadora de E-líquidos 2.6 original. Inicio de sesión ONLINE, interfaz móvil y sincronización con la cuenta existente.'};
   return d[ACTIVE_LANGUAGE]||d.cs;
@@ -1889,20 +1893,22 @@ async function pSettings() {
 async function pAbout() {
   const a=await api('about_get');
   let revisionCard='';
-  // The backend exposes the authenticated revision endpoint. If it cannot be
-  // read, omit the database card rather than showing a misleading static value.
+  // The revision is read from the authenticated API. Hide the card if the endpoint is unavailable.
   try {
     const revision=await onlineCall('/sync/revision');
     const label=revision?.exists ? `${tr('ONLINE revize')} ${Number(revision.revision)||0}` : tr('ONLINE databáze zatím nemá uloženou revizi');
     revisionCard=`<div class="about-meta"><div><small>${tr('Databáze')}</small><b id="about-db-revision">${esc(label)}</b></div></div>`;
   } catch (_) { revisionCard=''; }
+  // Historical times below are the recorded creation times of the original release ZIPs.
+  // Web 1.2 timestamp is replaced by the package build timestamp when the release ZIP is assembled.
   const changes=[
-    {version:'Web 1.0',date:'2026-12-01',description:''},
-    {version:'Web 1.1',date:'2026-12-01',description:''}
+    {version:'Web 1.2',date:'2026-12-01T18:02:01+01:00'},
+    {version:'Web 1.1',date:'2026-12-01T15:02:56+01:00'},
+    {version:'Web 1.0',date:'2026-12-01T11:39:04+01:00'}
   ];
   $('#view').innerHTML=head('info','O programu','Informace o webové aplikaci a historii verzí.')+
-    `<div class="card pad about-card"><div class="about-summary"><img class="about-drop" src="img/logo-drop.png" alt=""><div class="about-ident"><b class="about-title">${esc(a.app)}</b><div class="about-version"><span data-i18n-key="Verze">${tr('Verze')}</span> Web 1.1</div><p class="about-note">${tr('Kalkulačka pro přesné plánování, míchání a evidenci e-liquidů.')}</p></div><p class="credits about-credits">${tr('Výrobce')}: DJTrabik<br>${tr('Programátor')}: ChatGPT<br>${tr('Technický návrh a vývoj softwaru.')}</p></div>${revisionCard}</div>
-    <h3 class="section-title">${tr('Historie verzí')}</h3><div class="tablewrap changelog-wrap"><table><thead><tr><th>${tr('Verze')}</th><th>${tr('Datum')}</th><th>${tr('Popis')}</th></tr></thead><tbody>${changes.map(c=>`<tr><td><b>${esc(c.version)}</b></td><td>${dt(c.date)}</td><td>${esc(localizedChangeDescription(c))}</td></tr>`).join('')}</tbody></table></div>`;
+    `<div class="card pad about-card"><div class="about-summary"><img class="about-drop" src="img/logo-drop.png" alt=""><div class="about-ident"><b class="about-title">${esc(a.app)}</b><div class="about-version"><span data-i18n-key="Verze">${tr('Verze')}</span> Web 1.2</div><p class="about-note">${tr('Kalkulačka pro přesné plánování, míchání a evidenci e-liquidů.')}</p></div><p class="credits about-credits">${tr('Výrobce')}: DJTrabik<br>${tr('Programátor')}: ChatGPT<br>${tr('Technický návrh a vývoj softwaru.')}</p></div>${revisionCard}</div>
+    <h3 class="section-title">${tr('Historie verzí')}</h3><div class="tablewrap changelog-wrap"><table><thead><tr><th>${tr('Verze')}</th><th>${tr('Datum a čas')}</th><th>${tr('Popis')}</th></tr></thead><tbody>${changes.map(c=>`<tr><td><b>${esc(c.version)}</b></td><td><time datetime="${esc(c.date)}">${dt(c.date,true)}</time></td><td>${esc(localizedChangeDescription(c))}</td></tr>`).join('')}</tbody></table></div>`;
   translateTree($('#view'));
 }
 
