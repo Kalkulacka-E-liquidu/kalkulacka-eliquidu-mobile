@@ -2148,12 +2148,13 @@ async function logoutToGate(){
   try{await api('window_show_login');}catch(e){}
 }
 
-/* MOBILE WEB 1.4 – informační bubliny se na mobilu umisťují do viditelné plochy displeje. */
+/* MOBILE WEB 1.4 – informační bubliny zůstávají otevřené do zahájení rolování. */
 (function installMobileInfoTips(){
   const mobile=()=>window.matchMedia('(max-width:760px), (orientation:landscape) and (pointer:coarse) and (max-height:600px)').matches;
-  let hideTimer=0;
+  let activeTip=null;
   function show(el){
     if(!mobile()||!el?.matches?.('.info[data-tip]'))return;
+    if(activeTip&&activeTip!==el)activeTip.classList.remove('tip-open');
     const text=el.getAttribute('data-tip')||'';
     const vw=document.documentElement.clientWidth||window.innerWidth;
     const vh=window.innerHeight||document.documentElement.clientHeight;
@@ -2170,15 +2171,28 @@ async function logoutToGate(){
     el.style.setProperty('--tip-top',`${top}px`);
     el.style.setProperty('--tip-width',`${width}px`);
     el.classList.add('tip-open');
-    clearTimeout(hideTimer);
-    hideTimer=setTimeout(()=>el.classList.remove('tip-open'),5000);
+    activeTip=el;
   }
-  function hide(el){if(!el?.matches?.('.info'))return;clearTimeout(hideTimer);el.classList.remove('tip-open');}
+  function hide(el){
+    if(!el?.matches?.('.info'))return;
+    el.classList.remove('tip-open');
+    if(activeTip===el)activeTip=null;
+  }
+  function hideOnScroll(){
+    if(!activeTip)return;
+    activeTip.classList.remove('tip-open');
+    activeTip=null;
+  }
   document.addEventListener('pointerover',e=>{const el=e.target.closest?.('.info[data-tip]');if(el)show(el)});
   document.addEventListener('pointerout',e=>{const el=e.target.closest?.('.info[data-tip]');if(el&&!el.contains(e.relatedTarget))hide(el)});
   document.addEventListener('touchstart',e=>{const el=e.target.closest?.('.info[data-tip]');if(el)show(el)},{passive:true});
   document.addEventListener('click',e=>{const el=e.target.closest?.('.info[data-tip]');if(el){show(el);e.preventDefault();}});
-  window.addEventListener('resize',()=>{$$('.info.tip-open').forEach(show)});
+  // Capture page and nested-panel scrolling; touchmove closes as soon as the
+  // user starts moving a finger to continue through the interface.
+  document.addEventListener('scroll',hideOnScroll,true);
+  document.addEventListener('touchmove',hideOnScroll,{passive:true});
+  window.addEventListener('scroll',hideOnScroll,{passive:true});
+  window.addEventListener('resize',()=>{if(activeTip)show(activeTip)});
 })();
 
 /* ============ start ============ */
