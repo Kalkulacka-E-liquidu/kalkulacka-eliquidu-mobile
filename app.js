@@ -649,9 +649,26 @@ function localizeUpdateError(raw) {
 async function api(name, ...args) {
   let r; activeRequests++; clearTimeout(busyTimer); busyTimer=setTimeout(()=>$('#loading-indicator')?.classList.add('on'),180);
   try {
-    if (MODE === 'pw') r = await window.pywebview.api[name](...args);
-    else r = await (await fetch('/api/' + name, { method: 'POST', body: JSON.stringify(args) })).json();
-    if (!r.ok) throw new Error(name.startsWith('update_') ? localizeUpdateError(r.error) : tr(r.error));
+    if (MODE === 'pw') {
+      r = await window.pywebview.api[name](...args);
+    } else if (window.MobileBridge && typeof window.MobileBridge[name] === 'function') {
+      // Browser/PWA režim: použij kompatibilní aplikační vrstvu místo
+      // neexistujícího relativního endpointu /api/<name> na statickém hostingu.
+      r = { ok: true, data: await window.MobileBridge[name](...args) };
+    } else {
+      const response = await fetch('/api/' + encodeURIComponent(name), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(args)
+      });
+      const raw = await response.text();
+      let parsed;
+      try { parsed = raw ? JSON.parse(raw) : null; }
+      catch (_) { throw new Error(`API ${name}: server vrátil neplatnou odpověď (HTTP ${response.status}).`); }
+      if (!parsed) throw new Error(`API ${name}: server vrátil prázdnou odpověď (HTTP ${response.status}).`);
+      r = parsed;
+    }
+    if (!r || !r.ok) throw new Error(name.startsWith('update_') ? localizeUpdateError(r?.error) : tr(r?.error || `Operaci ${name} se nepodařilo provést.`));
     if (AUTO_SYNC_WRITES.has(name) && !autoSyncPaused) queueAutoSync();
     return r.data;
   } finally { activeRequests=Math.max(0,activeRequests-1); if(!activeRequests){clearTimeout(busyTimer);$('#loading-indicator')?.classList.remove('on');} }
