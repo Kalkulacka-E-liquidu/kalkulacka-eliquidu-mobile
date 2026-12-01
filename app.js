@@ -420,6 +420,14 @@ function localizedChangeDescription(c){
   const d={cs:'Oprava společného měřítka přihlášení a mobilních sekcí, bezpečné okraje displeje, posouvání celé stránky s přichycenou navigací, nová ikona a kouřové pozadí mobilního menu.',en:'Unified scaling for sign-in and mobile sections, safe display insets, page scrolling with sticky navigation, new app icon and smoke background for the mobile menu.',de:'Einheitliche Skalierung für Anmeldung und mobile Bereiche, sichere Displayränder, Seitenscrollen mit fixierter Navigation, neues App-Symbol und Rauchhintergrund für das mobile Menü.',fr:'Mise à l’échelle unifiée de la connexion et des sections mobiles, zones de sécurité de l’écran, défilement de la page avec navigation fixe, nouvelle icône et fond fumé du menu mobile.',pl:'Ujednolicone skalowanie logowania i sekcji mobilnych, bezpieczne obszary ekranu, przewijanie strony ze stałą nawigacją, nowa ikona i dymne tło menu mobilnego.',es:'Escalado unificado del inicio de sesión y las secciones móviles, zonas seguras de pantalla, desplazamiento de página con navegación fija, nuevo icono y fondo de humo del menú móvil.'};
   return d[ACTIVE_LANGUAGE]||d.cs;
  }
+ if(c.version==='Web 1.3'){
+  const d={cs:'Úprava mobilního přihlášení: délka polí e-mailu a hesla, proporcionální měřítko volby Zapamatovat e-mail a automatické přizpůsobení pracovní plochy šířce telefonu.',en:'Mobile sign-in refinements: email and password field widths, proportional Remember email control, and automatic workspace fitting to phone width.',de:'Anpassungen der mobilen Anmeldung: Breite der E-Mail- und Passwortfelder, proportionale Option „E-Mail merken“ und automatische Anpassung der Arbeitsfläche an die Handybreite.',fr:'Ajustements de connexion mobile : largeur des champs e-mail et mot de passe, option de mémorisation proportionnelle et adaptation automatique de l’espace de travail à l’écran.',pl:'Udoskonalenia logowania mobilnego: szerokość pól e-mail i hasła, proporcjonalna opcja zapamiętania adresu oraz automatyczne dopasowanie obszaru roboczego do szerokości telefonu.',es:'Ajustes del inicio de sesión móvil: ancho de los campos de correo y contraseña, opción proporcional para recordar el correo y adaptación automática del área de trabajo al ancho del teléfono.'};
+  return d[ACTIVE_LANGUAGE]||d.cs;
+ }
+ if(c.version==='Web 1.4'){
+  const d={cs:'Oprava polohy a čitelnosti informačních bublin na mobilních displejích, sjednocení zarovnání nadpisu Statistiky a doplnění historie verzí webové aplikace.',en:'Fixes for mobile information tooltip positioning and readability, consistent left alignment of the Statistics heading, and completed web version history.',de:'Korrektur der Position und Lesbarkeit mobiler Infotipps, einheitliche linke Ausrichtung der Statistiküberschrift und Ergänzung des Web-Versionsverlaufs.',fr:'Correction du positionnement et de la lisibilité des infobulles mobiles, alignement à gauche du titre Statistiques et historique des versions web complété.',pl:'Poprawa położenia i czytelności podpowiedzi mobilnych, wyrównanie nagłówka Statystyki do lewej oraz uzupełnienie historii wersji aplikacji webowej.',es:'Corrección de la posición y legibilidad de los avisos móviles, alineación izquierda del título Estadísticas y ampliación del historial de versiones web.'};
+  return d[ACTIVE_LANGUAGE]||d.cs;
+ }
  if(c.version==='Web 1.0'){
   const d={cs:'První zveřejněná webová verze původní Kalkulačky E-liquidů 2.6. ONLINE přihlášení, mobilní rozhraní a synchronizace se stávajícím účtem.',en:'First published web version of the original E-liquid Calculator 2.6. ONLINE sign-in, mobile interface and synchronization with the existing account.',de:'Erste veröffentlichte Webversion des ursprünglichen E-Liquid-Rechners 2.6. ONLINE-Anmeldung, mobile Oberfläche und Synchronisierung mit dem bestehenden Konto.',fr:'Première version web publiée du calculateur E-liquide 2.6 d’origine. Connexion ONLINE, interface mobile et synchronisation avec le compte existant.',pl:'Pierwsza opublikowana wersja internetowa oryginalnego Kalkulatora E-liquidów 2.6. Logowanie ONLINE, interfejs mobilny i synchronizacja z istniejącym kontem.',es:'Primera versión web publicada de la Calculadora de E-líquidos 2.6 original. Inicio de sesión ONLINE, interfaz móvil y sincronización con la cuenta existente.'};
   return d[ACTIVE_LANGUAGE]||d.cs;
@@ -1899,15 +1907,16 @@ async function pAbout() {
     const label=revision?.exists ? `${tr('ONLINE revize')} ${Number(revision.revision)||0}` : tr('ONLINE databáze zatím nemá uloženou revizi');
     revisionCard=`<div class="about-meta"><div><small>${tr('Databáze')}</small><b id="about-db-revision">${esc(label)}</b></div></div>`;
   } catch (_) { revisionCard=''; }
-  // Historical times below are the recorded creation times of the original release ZIPs.
-  // Web 1.2 timestamp is replaced by the package build timestamp when the release ZIP is assembled.
+  // Historie webových vydání – časy odpovídají sestavení příslušných balíčků.
   const changes=[
+    {version:'Web 1.4',date:'2026-12-01T20:00:00+01:00'},
+    {version:'Web 1.3',date:'2026-12-01T18:36:00+01:00'},
     {version:'Web 1.2',date:'2026-12-01T18:02:01+01:00'},
     {version:'Web 1.1',date:'2026-12-01T15:02:56+01:00'},
     {version:'Web 1.0',date:'2026-12-01T11:39:04+01:00'}
   ];
   $('#view').innerHTML=head('info','O programu','Informace o webové aplikaci a historii verzí.')+
-    `<div class="card pad about-card"><div class="about-summary"><img class="about-drop" src="img/logo-drop.png" alt=""><div class="about-ident"><b class="about-title">${esc(a.app)}</b><div class="about-version"><span data-i18n-key="Verze">${tr('Verze')}</span> Web 1.2</div><p class="about-note">${tr('Kalkulačka pro přesné plánování, míchání a evidenci e-liquidů.')}</p></div><p class="credits about-credits">${tr('Výrobce')}: DJTrabik<br>${tr('Programátor')}: ChatGPT<br>${tr('Technický návrh a vývoj softwaru.')}</p></div>${revisionCard}</div>
+    `<div class="card pad about-card"><div class="about-summary"><img class="about-drop" src="img/logo-drop.png" alt=""><div class="about-ident"><b class="about-title">${esc(a.app)}</b><div class="about-version"><span data-i18n-key="Verze">${tr('Verze')}</span> Web 1.4</div><p class="about-note">${tr('Kalkulačka pro přesné plánování, míchání a evidenci e-liquidů.')}</p></div><p class="credits about-credits">${tr('Výrobce')}: DJTrabik<br>${tr('Programátor')}: ChatGPT<br>${tr('Technický návrh a vývoj softwaru.')}</p></div>${revisionCard}</div>
     <h3 class="section-title">${tr('Historie verzí')}</h3><div class="tablewrap changelog-wrap"><table><thead><tr><th>${tr('Verze')}</th><th>${tr('Datum a čas')}</th><th>${tr('Popis')}</th></tr></thead><tbody>${changes.map(c=>`<tr><td><b>${esc(c.version)}</b></td><td><time datetime="${esc(c.date)}">${dt(c.date,true)}</time></td><td>${esc(localizedChangeDescription(c))}</td></tr>`).join('')}</tbody></table></div>`;
   translateTree($('#view'));
 }
@@ -2138,6 +2147,39 @@ async function logoutToGate(){
   await api('switch_data_context','local');APP_DATA_MODE='none';ACTIVE_LANGUAGE=localStorage.getItem('eliquid-local-language')||'cs';if(!GATE_TEXT[ACTIVE_LANGUAGE])ACTIVE_LANGUAGE='cs';localStorage.setItem(LANGUAGE_KEY,ACTIVE_LANGUAGE);localStorage.setItem('eliquid-currency',localStorage.getItem('eliquid-local-currency')||'CZK');localStorage.setItem('eliquid-currency-rate',localStorage.getItem('eliquid-local-currency-rate')||'1');document.documentElement.lang=ACTIVE_LANGUAGE;$('#app')?.classList.add('gate-hidden');renderLoginGate();
   try{await api('window_show_login');}catch(e){}
 }
+
+/* MOBILE WEB 1.4 – informační bubliny se na mobilu umisťují do viditelné plochy displeje. */
+(function installMobileInfoTips(){
+  const mobile=()=>window.matchMedia('(max-width:760px), (orientation:landscape) and (pointer:coarse) and (max-height:600px)').matches;
+  let hideTimer=0;
+  function show(el){
+    if(!mobile()||!el?.matches?.('.info[data-tip]'))return;
+    const text=el.getAttribute('data-tip')||'';
+    const vw=document.documentElement.clientWidth||window.innerWidth;
+    const vh=window.innerHeight||document.documentElement.clientHeight;
+    const width=Math.max(180,Math.min(420,vw-32));
+    const chars=Math.max(18,Math.floor((width-28)/7.2));
+    const lines=text.split('\\n').reduce((n,line)=>n+Math.max(1,Math.ceil(line.length/chars)),0);
+    const height=Math.min(vh-32,Math.max(54,lines*19+26));
+    const r=el.getBoundingClientRect();
+    const left=Math.max(16,Math.min(vw-width-16,r.left+r.width/2-width/2));
+    let top=r.bottom+10;
+    if(top+height>vh-16)top=r.top-height-10;
+    top=Math.max(12,Math.min(vh-height-12,top));
+    el.style.setProperty('--tip-left',`${left}px`);
+    el.style.setProperty('--tip-top',`${top}px`);
+    el.style.setProperty('--tip-width',`${width}px`);
+    el.classList.add('tip-open');
+    clearTimeout(hideTimer);
+    hideTimer=setTimeout(()=>el.classList.remove('tip-open'),5000);
+  }
+  function hide(el){if(!el?.matches?.('.info'))return;clearTimeout(hideTimer);el.classList.remove('tip-open');}
+  document.addEventListener('pointerover',e=>{const el=e.target.closest?.('.info[data-tip]');if(el)show(el)});
+  document.addEventListener('pointerout',e=>{const el=e.target.closest?.('.info[data-tip]');if(el&&!el.contains(e.relatedTarget))hide(el)});
+  document.addEventListener('touchstart',e=>{const el=e.target.closest?.('.info[data-tip]');if(el)show(el)},{passive:true});
+  document.addEventListener('click',e=>{const el=e.target.closest?.('.info[data-tip]');if(el){show(el);e.preventDefault();}});
+  window.addEventListener('resize',()=>{$$('.info.tip-open').forEach(show)});
+})();
 
 /* ============ start ============ */
 async function init() {

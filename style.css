@@ -2125,23 +2125,34 @@ input[type="password"]::-webkit-credentials-auto-fill-button { display:none !imp
   #login-gate .login-form .password-field input{width:116%!important;right:auto!important;}
 }
 
-/* MOBILE WEB 1.4 – mobilní informační bubliny a zarovnání nadpisu Statistiky */
-@media (max-width:760px){
+/* MOBILE WEB 1.4 – informační bubliny se vykreslí jako viewport-fixed vrstva.
+   Jejich souřadnice vypočítává app.js podle skutečné polohy ikony a rozměrů displeje. */
+@media (max-width:760px), (orientation:landscape) and (pointer:coarse) and (max-height:600px){
+  .page-head{position:relative;z-index:300;overflow:visible}
+  .page-title{position:relative;overflow:visible}
+  .info{position:relative;z-index:301;cursor:pointer}
   .info::after{
-    left:50%;
-    right:auto;
-    top:calc(100% + 10px);
-    width:calc(100vw - 32px);
-    min-width:0;
-    max-width:420px;
-    box-sizing:border-box;
-    transform:translateX(-50%);
-    white-space:normal;
-    overflow-wrap:anywhere;
-    word-break:normal;
-    line-height:1.5;
-    padding:12px 14px;
+    position:fixed!important;
+    left:var(--tip-left,16px)!important;
+    top:var(--tip-top,72px)!important;
+    right:auto!important;
+    bottom:auto!important;
+    width:var(--tip-width,calc(100vw - 32px))!important;
+    min-width:0!important;
+    max-width:calc(100vw - 32px)!important;
+    max-height:calc(100dvh - 24px)!important;
+    height:auto!important;
+    box-sizing:border-box!important;
+    padding:12px 14px!important;
+    white-space:pre-wrap!important;
+    overflow-wrap:anywhere!important;
+    word-break:normal!important;
+    line-height:1.5!important;
+    overflow:auto!important;
+    transform:none!important;
+    z-index:2147483000!important;
+    pointer-events:none!important;
   }
-  .info:hover::after,.info:active::after{opacity:1}
+  .info.tip-open::after{opacity:1!important}
   .page-head:has(.stats-toolbar){align-items:flex-start}
 }
