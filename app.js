@@ -2137,7 +2137,18 @@ async function enterWorkspace(){
   window.scrollTo(0,0);
   try{await api('window_toggle_maximize');}catch(e){}
   refreshOnlineConnectionStatus();
-  if(onlineToken()){onlineAutoSyncReconcile().catch(e=>syncStatus('Automatická synchronizace selhala: '+e.message,'offline'));startSyncSocket();startAutoSyncPolling();}
+  if(onlineToken()){
+    onlineAutoSyncReconcile().catch(e=>syncStatus('Automatická synchronizace selhala: '+e.message,'offline'));
+    startSyncSocket();startAutoSyncPolling();
+    // Quietly prepare all local screens and graphics for offline use.
+    // This runs in the background and never displays a notice or blocks the UI.
+    if('serviceWorker' in navigator){
+      navigator.serviceWorker.ready.then(reg=>{
+        const worker=reg.active||navigator.serviceWorker.controller;
+        worker?.postMessage({type:'CACHE_OFFLINE_ASSETS'});
+      }).catch(()=>{});
+    }
+  }
 }
 async function logoutToGate(){
   stopSyncSocket();clearInterval(autoSyncPollTimer);clearTimeout(autoSyncTimer);sessionStorage.removeItem(ONLINE_TOKEN_KEY);localStorage.removeItem(ONLINE_ACCOUNT_KEY);sessionStorage.removeItem('eliquid-sync-conflict-notice');localStorage.removeItem('eliquid-calc-draft');
@@ -2187,10 +2198,15 @@ async function logoutToGate(){
   document.addEventListener('pointerout',e=>{const el=e.target.closest?.('.info[data-tip]');if(el&&!el.contains(e.relatedTarget))hide(el)});
   document.addEventListener('touchstart',e=>{const el=e.target.closest?.('.info[data-tip]');if(el)show(el)},{passive:true});
   document.addEventListener('click',e=>{const el=e.target.closest?.('.info[data-tip]');if(el){show(el);e.preventDefault();}});
-  // Capture page and nested-panel scrolling; touchmove closes as soon as the
-  // user starts moving a finger to continue through the interface.
+  // Capture page and nested-panel scrolling on iOS and Android.
+  // Android Chrome can dispatch touch movement inside a nested scroller without
+  // a useful bubbling event, so listen in the capture phase as well.
   document.addEventListener('scroll',hideOnScroll,true);
-  document.addEventListener('touchmove',hideOnScroll,{passive:true});
+  document.addEventListener('touchmove',hideOnScroll,{passive:true,capture:true});
+  document.addEventListener('pointermove',e=>{
+    if(!activeTip||e.pointerType!=='touch')return;
+    if(Math.abs(e.movementX||0)>4||Math.abs(e.movementY||0)>4)hideOnScroll();
+  },{passive:true,capture:true});
   window.addEventListener('scroll',hideOnScroll,{passive:true});
   window.addEventListener('resize',()=>{if(activeTip)show(activeTip)});
 })();
