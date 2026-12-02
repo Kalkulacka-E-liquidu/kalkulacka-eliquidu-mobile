@@ -2203,9 +2203,30 @@ async function logoutToGate(){
   // a useful bubbling event, so listen in the capture phase as well.
   document.addEventListener('scroll',hideOnScroll,true);
   document.addEventListener('touchmove',hideOnScroll,{passive:true,capture:true});
+  // Android Chrome may keep a tapped element in the synthetic :hover state.
+  // Detect the actual finger displacement instead of relying on PointerEvent
+  // movementX/movementY, which can remain zero on touch hardware.
+  let touchStartPoint=null;
+  document.addEventListener('touchstart',e=>{
+    if(!activeTip||!e.touches?.length){touchStartPoint=null;return;}
+    const t=e.touches[0];
+    touchStartPoint={x:t.clientX,y:t.clientY};
+  },{passive:true,capture:true});
+  document.addEventListener('touchmove',e=>{
+    if(!activeTip||!touchStartPoint||!e.touches?.length)return;
+    const t=e.touches[0];
+    const dx=t.clientX-touchStartPoint.x;
+    const dy=t.clientY-touchStartPoint.y;
+    if(Math.abs(dx)>5||Math.abs(dy)>5){
+      hideOnScroll();
+      touchStartPoint=null;
+    }
+  },{passive:true,capture:true});
+  document.addEventListener('touchend',()=>{touchStartPoint=null;},{passive:true,capture:true});
+  document.addEventListener('touchcancel',()=>{touchStartPoint=null;},{passive:true,capture:true});
   document.addEventListener('pointermove',e=>{
     if(!activeTip||e.pointerType!=='touch')return;
-    if(Math.abs(e.movementX||0)>4||Math.abs(e.movementY||0)>4)hideOnScroll();
+    if(Math.abs(e.movementX||0)>5||Math.abs(e.movementY||0)>5)hideOnScroll();
   },{passive:true,capture:true});
   window.addEventListener('scroll',hideOnScroll,{passive:true});
   window.addEventListener('resize',()=>{if(activeTip)show(activeTip)});

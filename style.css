@@ -37,7 +37,7 @@ input,select,textarea{font:inherit;color:var(--text)}
 .page-title{display:flex;align-items:center;gap:14px}.page-title h2{margin:0;font-size:32px;font-weight:700}.page-title>svg{width:44px;height:44px;stroke:var(--accent2);filter:drop-shadow(0 0 10px rgba(var(--accent-rgb),.6))}
 .info{position:relative;display:inline-flex;color:var(--accent2);cursor:help}.info svg{width:19px;height:19px}
 .info::after{content:attr(data-tip);position:absolute;left:0;top:28px;z-index:50;width:max-content;max-width:340px;padding:10px 14px;border-radius:10px;background:var(--head);border:1px solid var(--accent);color:var(--text);font-size:13px;white-space:normal;opacity:0;pointer-events:none;transition:opacity .15s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.info:hover::after{opacity:1}
+@media (hover:hover) and (pointer:fine){.info:hover::after{opacity:1}}
 
 .card{background:linear-gradient(180deg,color-mix(in srgb,var(--card) 90%,#fff 10%),var(--card) 40%);border:1px solid rgba(var(--accent-rgb),.28);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)}
 .card h3{margin:0;font-size:15px;color:var(--accent2);font-weight:600;letter-spacing:.3px}
@@ -2155,4 +2155,11 @@ input[type="password"]::-webkit-credentials-auto-fill-button { display:none !imp
   }
   .info.tip-open::after{opacity:1!important}
   .page-head:has(.stats-toolbar){align-items:flex-start}
+}
+
+
+/* MOBILE WEB 1.5 – touch devices: tooltip visibility is controlled only by .tip-open. */
+@media (hover:none), (pointer:coarse){
+  .info:hover::after{opacity:0!important}
+  .info.tip-open::after{opacity:1!important}
 }
